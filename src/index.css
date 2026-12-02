@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+}
+
+.app-drag {
+  -webkit-app-region: drag;
+}
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(45, 212, 191, 0.45);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 184, 166, 0.55);
+}
+
+/* Range inputs */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  outline: none;
+}
+.dark input[type='range'] {
+  background: rgba(51, 65, 85, 0.85);
+}
+input[type='range'] {
+  background: rgba(203, 213, 225, 0.9);
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2dd4bf, #38bdf8);
+  border: 2px solid #0c1222;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(45, 212, 191, 0.5);
+  transition: transform 0.15s ease;
+}
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+/* Ambient glowing background gradients */
+.apartmos-bg-dark {
+  background-color: #070b14;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% -5%, rgba(20, 184, 166, 0.14), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 88% 0%, rgba(56, 189, 248, 0.11), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 50% 105%, rgba(245, 158, 11, 0.07), transparent 65%);
+}
+.apartmos-bg-light {
+  background-color: #f3f6fb;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% -5%, rgba(20, 184, 166, 0.10), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 88% 0%, rgba(59, 130, 246, 0.08), transparent 65%);
+}
+
+/* Custom Leaflet marker pills */
+.apartmos-price-pin {
+  background: rgba(12, 18, 34, 0.94);
+  color: #f8fafc;
+  border: 1.5px solid rgba(45, 212, 191, 0.65);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: all 0.16s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.apartmos-price-pin:hover,
+.apartmos-price-pin.is-hovered {
+  background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+  color: #04101c;
+  border-color: #ffffff;
+  transform: scale(1.16);
+  z-index: 9999 !important;
+  box-shadow: 0 0 22px rgba(45, 212, 191, 0.65);
+}
+.apartmos-price-pin.is-favorite {
+  border-color: #fbbf24;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.45);
+}
+
+.apartmos-costco-pin {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 10px;
+  padding: 3px 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.55);
+}
+
+.apartmos-market-pin {
+  background: rgba(6, 78, 59, 0.92);
+  color: #d1fae5;
+  border: 1.5px solid rgba(52, 211, 153, 0.78);
+  border-radius: 8px;
+  padding: 2px 6px;
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.42);
+  transition: transform 0.15s ease;
+}
+.apartmos-market-pin:hover {
+  background: #10b981;
+  color: #022c22;
+  border-color: #ffffff;
+  transform: scale(1.12);
+}
+
+.apartmos-work-pin {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  color: #0c1222;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 0 22px rgba(251, 191, 36, 0.75);
+}
+
+.maplibregl-popup-content {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
+  border-radius: 14px !important;
+  padding: 10px 12px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
+}
+.maplibregl-popup-tip {
+  border-top-color: #0f172a !important;
+  border-bottom-color: #0f172a !important;
+}
+.maplibregl-ctrl-group {
+  background: rgba(12, 18, 34, 0.88) !important;
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+.maplibregl-ctrl-group button {
+  color: #e2e8f0 !important;
+}
+.maplibregl-ctrl-group button span {
+  filter: invert(0.9);
+}
+.maplibregl-ctrl-attrib {
+  background: rgba(12, 18, 34, 0.72) !important;
+  color: #94a3b8 !important;
+  font-size: 10px !important;
+}
+.maplibregl-ctrl-attrib a {
+  color: #94a3b8 !important;
+}
+.maplibregl-map {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+  background: #0b1120 !important;
+}

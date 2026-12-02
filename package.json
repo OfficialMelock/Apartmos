@@ -1,0 +1,71 @@
+{
+  "name": "apartmos",
+  "version": "1.0.0",
+  "description": "Apartmos — Moderner Wohnungsfinder für die gesamte USA & Europa mit Familien-Filter, Supermärkten & Arbeitsweg",
+  "author": "OfficialMelock",
+  "main": "dist-electron-code/main.cjs",
+  "scripts": {
+    "dev:vite": "vite",
+    "build:electron": "node scripts/build-electron.mjs",
+    "build:web": "vite build",
+    "build": "npm run build:web && npm run build:electron",
+    "start": "npm run build && electron .",
+    "package": "npm run build && electron-builder --win portable --x64"
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "lz-string": "^1.5.0",
+    "maplibre-gl": "^6.19.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.24.2",
+    "postcss": "^8.4.49",
+    "rcedit": "^4.0.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7"
+  },
+  "build": {
+    "appId": "com.officialmelock.apartmos",
+    "productName": "Apartmos",
+    "copyright": "Copyright © 2026 OfficialMelock",
+    "afterPack": "scripts/afterPack.cjs",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron-code/**/*",
+      "build/icon.png",
+      "build/icon.ico"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "executableName": "Apartmos",
+      "publisherName": "OfficialMelock",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "Apartmos.exe",
+      "requestExecutionLevel": "user"
+    }
+  }
+}

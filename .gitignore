@@ -1,0 +1,12 @@
+# Node / Vite / Electron build outputs
+node_modules/
+dist/
+dist-electron-code/
+release/
+*.exe
+*.msi
+*.pdb
+
+# Local config / secrets (NEVER commit!)
+*.env
+.env*
