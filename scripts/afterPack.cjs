@@ -16,7 +16,7 @@ exports.default = async function afterPack(context) {
       OriginalFilename: 'Apartmos.exe',
       LegalCopyright: 'Copyright © 2026 OfficialMelock',
     },
-    'file-version': '1.0.0',
-    'product-version': '1.0.0',
+    'file-version': '1.1.0',
+    'product-version': '1.1.0',
   });
 };

@@ -103,7 +103,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <img src="./apartmos-icon.png" alt="Apartmos" className="w-8 h-8 rounded-lg shadow" />
               <div>
                 <div className="font-display font-extrabold text-slate-900 dark:text-white">
-                  Apartmos v1.0.0
+                  Apartmos v1.1.0
                 </div>
                 <div className="text-[11px] text-slate-500 dark:text-slate-400">
                   Publisher: <span className="font-semibold text-slate-700 dark:text-slate-200">OfficialMelock</span>

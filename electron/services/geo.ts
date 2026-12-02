@@ -104,7 +104,7 @@ export const GREATER_BOSTON_SUPERMARKETS_BASE: Supermarket[] = [
   { id: 'sm-wf-dedham', name: 'Whole Foods Market (Dedham)', brand: 'Whole Foods', address: '300 Legacy Pl, Dedham, MA', lat: 42.2300, lng: -71.1753, isCostco: false },
 ];
 
-const USER_AGENT = 'Apartmos/1.0 (Windows Desktop Apartment Finder; OfficialMelock)';
+const USER_AGENT = 'Apartmos/1.1 (Windows Desktop Apartment Finder; OfficialMelock)';
 
 const EUROPEAN_COUNTRY_CODES = new Set([
   'AL', 'AD', 'AT', 'BE', 'BA', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',

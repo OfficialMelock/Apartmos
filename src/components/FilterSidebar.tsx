@@ -471,7 +471,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
         <div className="font-semibold text-slate-500 dark:text-slate-400">
           © 2026 OfficialMelock
         </div>
-        <div>Publisher: OfficialMelock · Apartmos v1.0</div>
+        <div>Publisher: OfficialMelock · Apartmos v1.1</div>
       </div>
     </aside>
   );

@@ -1,6 +1,6 @@
 {
   "name": "apartmos",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Apartmos — Moderner Wohnungsfinder für die gesamte USA & Europa mit Familien-Filter, Supermärkten & Arbeitsweg",
   "author": "OfficialMelock",
   "main": "dist-electron-code/main.cjs",

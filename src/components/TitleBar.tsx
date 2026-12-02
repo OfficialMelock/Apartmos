@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { ProviderStatus } from '../../shared/types';
+import { getLang, Lang, onLangChange, setLang } from '../i18n';
 
 export type ActiveView = 'split' | 'map' | 'favorites';
 
@@ -51,12 +52,15 @@ export const TitleBar: React.FC<TitleBarProps> = ({
   regionBadge,
 }) => {
   const [maximized, setMaximized] = useState(false);
+  const [lang, setLangState] = useState<Lang>(() => getLang());
 
   useEffect(() => {
     window.apartmos?.isWindowMaximized().then(setMaximized).catch(() => {});
     const unsub = window.apartmos?.onWindowStateChange(setMaximized);
     return () => unsub?.();
   }, []);
+
+  useEffect(() => onLangChange(setLangState), []);
 
   const okProviders = providerStatuses.filter((p) => p.status === 'ok' && p.count > 0).length;
 
@@ -170,6 +174,41 @@ export const TitleBar: React.FC<TitleBarProps> = ({
         >
           {theme === 'dark' ? <Sun className="w-3.5 h-3.5 text-amber-300" /> : <Moon className="w-3.5 h-3.5" />}
         </button>
+
+        {/* Language Toggle (DE | EN) */}
+        <div
+          className="app-no-drag inline-flex items-center p-0.5 rounded-lg bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-700/80"
+          role="group"
+          aria-label="Sprache wechseln (Deutsch / Englisch)"
+          title="Sprache wechseln (Deutsch / Englisch)"
+        >
+          <button
+            type="button"
+            data-i18n-skip="true"
+            onClick={() => setLang('de')}
+            aria-pressed={lang === 'de'}
+            className={`app-no-drag px-1.5 py-0.5 rounded-md text-[10.5px] font-bold tracking-wide transition-all ${
+              lang === 'de'
+                ? 'bg-gradient-to-r from-teal-500 to-sky-500 text-slate-950 shadow-sm'
+                : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+            }`}
+          >
+            DE
+          </button>
+          <button
+            type="button"
+            data-i18n-skip="true"
+            onClick={() => setLang('en')}
+            aria-pressed={lang === 'en'}
+            className={`app-no-drag px-1.5 py-0.5 rounded-md text-[10.5px] font-bold tracking-wide transition-all ${
+              lang === 'en'
+                ? 'bg-gradient-to-r from-teal-500 to-sky-500 text-slate-950 shadow-sm'
+                : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+            }`}
+          >
+            EN
+          </button>
+        </div>
 
         <button
           onClick={() => window.apartmos?.openExternal('https://ko-fi.com/officialmelock')}
